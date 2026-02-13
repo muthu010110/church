@@ -1,0 +1,212 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.footer {
+    background: $primary;
+    color: $text-light;
+
+    .footer-main {
+        padding: $spacing-16 0;
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: $spacing-10;
+
+            @include sm {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include lg {
+                grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            }
+        }
+    }
+
+    .footer-about {
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: $spacing-3;
+            margin-bottom: $spacing-4;
+
+            .logo-icon {
+                font-size: $font-size-3xl;
+                color: $secondary;
+            }
+
+            .logo-text {
+                @include flex-column;
+
+                .church-name {
+                    font-family: $font-heading;
+                    font-size: $font-size-lg;
+                    font-weight: 700;
+                    color: $text-light;
+                    line-height: 1.2;
+                }
+
+                .church-subtitle {
+                    font-size: $font-size-xs;
+                    color: $secondary;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+            }
+        }
+
+        p {
+            font-size: $font-size-sm;
+            color: rgba($text-light, 0.7);
+            line-height: 1.8;
+            margin-bottom: $spacing-6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: $spacing-3;
+
+            a {
+                @include flex-center;
+                width: 40px;
+                height: 40px;
+                background: rgba($text-light, 0.1);
+                color: $text-light;
+                border-radius: $radius-full;
+                font-size: $font-size-sm;
+                transition: all $transition-base;
+
+                &:hover {
+                    background: $secondary;
+                    color: $primary-dark;
+                    transform: translateY(-3px);
+                }
+            }
+        }
+    }
+
+    .footer-links {
+        h4 {
+            font-family: $font-heading;
+            font-size: $font-size-lg;
+            color: $text-light;
+            margin-bottom: $spacing-6;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -$spacing-2;
+                left: 0;
+                width: 30px;
+                height: 2px;
+                background: $secondary;
+            }
+        }
+
+        ul {
+            li {
+                margin-bottom: $spacing-3;
+
+                a {
+                    font-size: $font-size-sm;
+                    color: rgba($text-light, 0.7);
+                    text-decoration: none;
+                    transition: all $transition-fast;
+
+                    &:hover {
+                        color: $secondary;
+                        padding-left: $spacing-2;
+                    }
+                }
+            }
+        }
+    }
+
+    .footer-contact {
+        h4 {
+            font-family: $font-heading;
+            font-size: $font-size-lg;
+            color: $text-light;
+            margin-bottom: $spacing-6;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -$spacing-2;
+                left: 0;
+                width: 30px;
+                height: 2px;
+                background: $secondary;
+            }
+        }
+
+        ul {
+            li {
+                display: flex;
+                gap: $spacing-3;
+                margin-bottom: $spacing-4;
+
+                svg {
+                    color: $secondary;
+                    font-size: $font-size-base;
+                    margin-top: $spacing-1;
+                    flex-shrink: 0;
+                }
+
+                span,
+                a {
+                    font-size: $font-size-sm;
+                    color: rgba($text-light, 0.7);
+                    text-decoration: none;
+                    line-height: 1.6;
+                    transition: color $transition-fast;
+                }
+
+                a:hover {
+                    color: $secondary;
+                }
+            }
+        }
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba($text-light, 0.1);
+        padding: $spacing-6 0;
+
+        .container {
+            @include flex-between;
+            flex-direction: column;
+            gap: $spacing-4;
+            text-align: center;
+
+            @include md {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        p {
+            font-size: $font-size-sm;
+            color: rgba($text-light, 0.5);
+            margin-bottom: 0;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: $spacing-6;
+
+            a {
+                font-size: $font-size-sm;
+                color: rgba($text-light, 0.5);
+                text-decoration: none;
+                transition: color $transition-fast;
+
+                &:hover {
+                    color: $secondary;
+                }
+            }
+        }
+    }
+}

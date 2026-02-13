@@ -1,0 +1,296 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.contact-page {
+    .page-hero {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        @include flex-center;
+        background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
+
+        .hero-overlay {
+            @include overlay(rgba($primary-dark, 0.3));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: $spacing-4;
+
+            h1 {
+                font-family: $font-heading;
+                font-size: $font-size-5xl;
+                color: $text-light;
+                margin-bottom: $spacing-4;
+            }
+
+            p {
+                font-size: $font-size-xl;
+                color: rgba($text-light, 0.9);
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .section {
+        @include section-padding;
+    }
+
+    .contact-section {
+        background: $bg-white;
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: $spacing-12;
+
+            @include lg {
+                grid-template-columns: 1fr 1.2fr;
+            }
+        }
+
+        .contact-info {
+            h2 {
+                font-size: $font-size-3xl;
+                margin-bottom: $spacing-4;
+            }
+
+            >p {
+                font-size: $font-size-base;
+                color: $text-muted;
+                line-height: 1.8;
+                margin-bottom: $spacing-8;
+            }
+
+            .info-cards {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: $spacing-4;
+
+                @include sm {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                @include lg {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .info-card {
+                display: flex;
+                align-items: flex-start;
+                gap: $spacing-4;
+                padding: $spacing-4;
+                background: $accent;
+                border-radius: $radius-lg;
+                transition: all $transition-base;
+
+                &:hover {
+                    transform: translateX(5px);
+
+                    .info-icon {
+                        color: $secondary;
+                    }
+                }
+
+                .info-icon {
+                    font-size: $font-size-xl;
+                    color: $primary;
+                    margin-top: $spacing-1;
+                    transition: color $transition-fast;
+                }
+
+                h4 {
+                    font-size: $font-size-base;
+                    margin-bottom: $spacing-1;
+                }
+
+                p {
+                    font-size: $font-size-sm;
+                    color: $text-muted;
+                    margin-bottom: 0;
+                    line-height: 1.6;
+                }
+
+                a {
+                    font-size: $font-size-sm;
+                    color: $secondary;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+
+        .contact-form-wrapper {
+            .contact-form {
+                background: $bg-light;
+                padding: $spacing-8;
+                border-radius: $radius-xl;
+
+                h3 {
+                    font-family: $font-heading;
+                    font-size: $font-size-2xl;
+                    margin-bottom: $spacing-6;
+                }
+            }
+        }
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-4;
+        margin-bottom: $spacing-4;
+
+        @include sm {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .form-group {
+        margin-bottom: $spacing-4;
+
+        label {
+            display: block;
+            font-size: $font-size-sm;
+            font-weight: 600;
+            color: $text-dark;
+            margin-bottom: $spacing-2;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: $spacing-3 $spacing-4;
+            font-family: $font-body;
+            font-size: $font-size-base;
+            color: $text-dark;
+            background: $bg-white;
+            border: 2px solid $accent-dark;
+            border-radius: $radius-md;
+            transition: all $transition-fast;
+
+            &:focus {
+                outline: none;
+                border-color: $secondary;
+                box-shadow: 0 0 0 3px rgba($secondary, 0.1);
+            }
+
+            &::placeholder {
+                color: $text-muted;
+            }
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        &.checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: $spacing-2;
+
+            input[type="checkbox"] {
+                width: auto;
+                accent-color: $secondary;
+            }
+
+            label {
+                margin-bottom: 0;
+                font-weight: 400;
+                color: $text-muted;
+                font-size: $font-size-sm;
+            }
+        }
+    }
+
+    .btn-submit {
+        @include btn-primary;
+        width: 100%;
+        padding: $spacing-4;
+        font-size: $font-size-base;
+    }
+
+    .prayer-section {
+        background: $primary;
+
+        .prayer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .prayer-intro {
+            text-align: center;
+            margin-bottom: $spacing-12;
+
+            .prayer-icon {
+                font-size: $font-size-5xl;
+                color: $secondary;
+                margin-bottom: $spacing-6;
+            }
+
+            h2 {
+                font-family: $font-heading;
+                font-size: $font-size-4xl;
+                color: $text-light;
+                margin-bottom: $spacing-4;
+            }
+
+            p {
+                font-size: $font-size-lg;
+                color: rgba($text-light, 0.8);
+                line-height: 1.8;
+
+                &:first-of-type {
+                    font-style: italic;
+                    color: $secondary;
+                }
+            }
+        }
+
+        .prayer-form {
+            background: rgba($text-light, 0.05);
+            border: 1px solid rgba($text-light, 0.1);
+            padding: $spacing-8;
+            border-radius: $radius-xl;
+
+            .form-group {
+                label {
+                    color: $text-light;
+                }
+
+                input,
+                textarea {
+                    background: rgba($text-light, 0.1);
+                    border-color: rgba($text-light, 0.2);
+                    color: $text-light;
+
+                    &::placeholder {
+                        color: rgba($text-light, 0.5);
+                    }
+
+                    &:focus {
+                        border-color: $secondary;
+                    }
+                }
+
+                &.checkbox-group label {
+                    color: rgba($text-light, 0.8);
+                }
+            }
+        }
+    }
+
+    .map-section {
+        iframe {
+            display: block;
+        }
+    }
+}

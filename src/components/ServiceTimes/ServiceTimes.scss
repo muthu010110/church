@@ -1,0 +1,159 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.service-times {
+    @include section-padding;
+    background: $primary;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba($secondary, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-12;
+        position: relative;
+        z-index: 1;
+
+        @include lg {
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-16;
+        }
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: $spacing-4;
+        margin-bottom: $spacing-8;
+
+        .section-icon {
+            font-size: $font-size-3xl;
+            color: $secondary;
+        }
+
+        h2 {
+            font-family: $font-heading;
+            font-size: $font-size-3xl;
+            color: $text-light;
+        }
+    }
+
+    .times-section {
+        .times-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: $spacing-6;
+
+            @include sm {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .day-card {
+            background: rgba($text-light, 0.05);
+            border: 1px solid rgba($text-light, 0.1);
+            border-radius: $radius-lg;
+            padding: $spacing-6;
+            transition: all $transition-base;
+
+            &:hover {
+                background: rgba($text-light, 0.1);
+                border-color: $secondary;
+                transform: translateY(-5px);
+            }
+
+            h3 {
+                font-family: $font-heading;
+                font-size: $font-size-xl;
+                color: $secondary;
+                margin-bottom: $spacing-4;
+                padding-bottom: $spacing-3;
+                border-bottom: 1px solid rgba($text-light, 0.1);
+            }
+
+            ul {
+                li {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: $spacing-3 0;
+
+                    &:not(:last-child) {
+                        border-bottom: 1px dashed rgba($text-light, 0.1);
+                    }
+
+                    .service-name {
+                        font-size: $font-size-sm;
+                        color: rgba($text-light, 0.8);
+                    }
+
+                    .service-time {
+                        font-size: $font-size-base;
+                        font-weight: 600;
+                        color: $text-light;
+                    }
+                }
+            }
+        }
+    }
+
+    .location-section {
+        .location-info {
+            background: rgba($text-light, 0.05);
+            border: 1px solid rgba($text-light, 0.1);
+            border-radius: $radius-lg;
+            padding: $spacing-8;
+
+            .address {
+                margin-bottom: $spacing-6;
+
+                .street {
+                    font-size: $font-size-xl;
+                    font-weight: 600;
+                    color: $text-light;
+                    margin-bottom: $spacing-1;
+                }
+
+                .city {
+                    font-size: $font-size-base;
+                    color: rgba($text-light, 0.7);
+                    margin-bottom: 0;
+                }
+            }
+
+            .contact {
+                margin-bottom: $spacing-6;
+
+                .phone {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: $spacing-2;
+                    font-size: $font-size-lg;
+                    color: $secondary;
+                    text-decoration: none;
+                    transition: color $transition-fast;
+
+                    &:hover {
+                        color: $secondary-light;
+                    }
+                }
+            }
+
+            .btn-directions {
+                @include btn-primary;
+                width: 100%;
+            }
+        }
+    }
+}

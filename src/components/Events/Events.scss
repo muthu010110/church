@@ -1,0 +1,183 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.events {
+    @include section-padding;
+    background: $bg-white;
+
+    .events-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-12;
+
+        @include lg {
+            grid-template-columns: 1.2fr 1fr;
+        }
+    }
+
+    .section-header {
+        @include flex-between;
+        margin-bottom: $spacing-6;
+
+        h2 {
+            font-family: $font-heading;
+            font-size: $font-size-2xl;
+            color: $text-dark;
+        }
+
+        .view-all {
+            display: flex;
+            align-items: center;
+            gap: $spacing-2;
+            font-size: $font-size-sm;
+            font-weight: 600;
+            color: $secondary;
+            text-decoration: none;
+            transition: all $transition-fast;
+
+            &:hover {
+                gap: $spacing-3;
+                color: $secondary-dark;
+            }
+        }
+    }
+
+    .announcements-section {
+        .announcements-list {
+            @include flex-column;
+            gap: $spacing-4;
+        }
+
+        .announcement-card {
+            padding: $spacing-6;
+            background: $accent;
+            border-radius: $radius-lg;
+            border-left: 4px solid $secondary;
+            transition: all $transition-base;
+
+            &:hover {
+                transform: translateX(5px);
+                box-shadow: $shadow-md;
+            }
+
+            .announcement-date {
+                display: flex;
+                align-items: center;
+                gap: $spacing-2;
+                font-size: $font-size-xs;
+                color: $secondary;
+                margin-bottom: $spacing-2;
+
+                svg {
+                    font-size: $font-size-sm;
+                }
+            }
+
+            h3 {
+                font-family: $font-heading;
+                font-size: $font-size-lg;
+                color: $text-dark;
+                margin-bottom: $spacing-2;
+            }
+
+            p {
+                font-size: $font-size-sm;
+                color: $text-muted;
+                margin-bottom: 0;
+                line-height: 1.6;
+            }
+        }
+    }
+
+    .sermons-section {
+        .sermons-list {
+            @include flex-column;
+            gap: $spacing-4;
+            margin-bottom: $spacing-6;
+        }
+
+        .sermon-card {
+            display: flex;
+            align-items: center;
+            gap: $spacing-4;
+            padding: $spacing-4;
+            background: $bg-light;
+            border-radius: $radius-lg;
+            transition: all $transition-base;
+            cursor: pointer;
+
+            &:hover {
+                background: $accent;
+
+                .sermon-play {
+                    background: $secondary;
+                    color: $primary-dark;
+                }
+            }
+
+            .sermon-play {
+                @include flex-center;
+                width: 50px;
+                height: 50px;
+                background: $primary;
+                color: $text-light;
+                border-radius: $radius-full;
+                font-size: $font-size-sm;
+                flex-shrink: 0;
+                transition: all $transition-base;
+            }
+
+            .sermon-content {
+                flex: 1;
+
+                .sermon-date {
+                    font-size: $font-size-xs;
+                    color: $text-muted;
+                }
+
+                h3 {
+                    font-family: $font-heading;
+                    font-size: $font-size-base;
+                    color: $text-dark;
+                    margin-bottom: $spacing-1;
+                }
+
+                .sermon-info {
+                    font-size: $font-size-xs;
+                    color: $text-muted;
+                    margin-bottom: 0;
+
+                    .divider {
+                        margin: 0 $spacing-2;
+                    }
+                }
+            }
+        }
+
+        .btn-watch-live {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: $spacing-3;
+            width: 100%;
+            padding: $spacing-4;
+            background: $primary;
+            color: $text-light;
+            font-size: $font-size-sm;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: $radius-lg;
+            transition: all $transition-base;
+
+            &:hover {
+                background: $primary-light;
+                transform: translateY(-2px);
+                box-shadow: $shadow-lg;
+            }
+
+            svg {
+                color: $secondary;
+            }
+        }
+    }
+}

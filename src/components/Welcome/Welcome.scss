@@ -1,0 +1,92 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.welcome {
+    @include section-padding;
+    background: $bg-light;
+
+    .welcome-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-6;
+
+        @include sm {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include lg {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    .welcome-card {
+        @include card;
+        padding: $spacing-8;
+        text-align: center;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: $gradient-gold;
+            transform: scaleX(0);
+            transition: transform $transition-base;
+        }
+
+        &:hover {
+            &::before {
+                transform: scaleX(1);
+            }
+
+            .card-icon {
+                transform: scale(1.1);
+                color: $secondary;
+            }
+
+            .card-link {
+                color: $secondary;
+            }
+        }
+
+        .card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            font-size: $font-size-3xl;
+            color: $primary;
+            background: $accent;
+            border-radius: $radius-full;
+            margin-bottom: $spacing-6;
+            transition: all $transition-base;
+        }
+
+        h3 {
+            font-family: $font-heading;
+            font-size: $font-size-xl;
+            color: $text-dark;
+            margin-bottom: $spacing-3;
+        }
+
+        p {
+            font-size: $font-size-sm;
+            color: $text-muted;
+            line-height: 1.7;
+            margin-bottom: $spacing-4;
+        }
+
+        .card-link {
+            font-size: $font-size-sm;
+            font-weight: 600;
+            color: $primary;
+            transition: color $transition-fast;
+        }
+    }
+}

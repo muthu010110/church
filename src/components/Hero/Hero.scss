@@ -1,0 +1,214 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    @include flex-center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: $spacing-20 $spacing-4;
+
+    @include md {
+        padding: $spacing-24 $spacing-8;
+    }
+
+    .hero-overlay {
+        @include overlay($gradient-overlay);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 900px;
+        @include fade-in;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: $spacing-2 $spacing-6;
+        background: rgba($secondary, 0.2);
+        border: 1px solid $secondary;
+        border-radius: $radius-full;
+        margin-bottom: $spacing-6;
+
+        span {
+            font-size: $font-size-sm;
+            font-weight: 600;
+            color: $secondary;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    }
+
+    .hero-title {
+        font-family: $font-heading;
+        font-size: $font-size-4xl;
+        font-weight: 700;
+        color: $text-light;
+        line-height: 1.1;
+        margin-bottom: $spacing-6;
+
+        @include md {
+            font-size: $font-size-5xl;
+        }
+
+        @include lg {
+            font-size: $font-size-6xl;
+        }
+
+        .highlight {
+            display: block;
+            @include gradient-text;
+            font-size: 0.7em;
+            margin-top: $spacing-2;
+        }
+    }
+
+    .hero-subtitle {
+        font-size: $font-size-lg;
+        color: rgba($text-light, 0.9);
+        max-width: 700px;
+        margin: 0 auto $spacing-8;
+        line-height: 1.8;
+
+        @include md {
+            font-size: $font-size-xl;
+        }
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-4;
+        justify-content: center;
+        margin-bottom: $spacing-12;
+
+        @include sm {
+            flex-direction: row;
+        }
+
+        .btn-primary {
+            @include btn-primary;
+            padding: $spacing-4 $spacing-8;
+            font-size: $font-size-lg;
+        }
+
+        .btn-secondary {
+            @include btn-secondary;
+            padding: $spacing-4 $spacing-8;
+            font-size: $font-size-lg;
+        }
+    }
+
+    .hero-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-4;
+        padding: $spacing-6;
+        background: rgba($text-light, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: $radius-xl;
+        border: 1px solid rgba($text-light, 0.1);
+
+        @include sm {
+            flex-direction: row;
+            justify-content: center;
+            gap: $spacing-8;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: $spacing-3;
+
+            .info-icon {
+                font-size: $font-size-2xl;
+                color: $secondary;
+            }
+
+            div {
+                @include flex-column;
+                align-items: flex-start;
+            }
+
+            .info-label {
+                font-size: $font-size-xs;
+                color: rgba($text-light, 0.7);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .info-value {
+                font-size: $font-size-lg;
+                font-weight: 600;
+                color: $text-light;
+            }
+        }
+
+        .info-divider {
+            display: none;
+            width: 1px;
+            height: 40px;
+            background: rgba($text-light, 0.2);
+
+            @include sm {
+                display: block;
+            }
+        }
+    }
+
+    .hero-scroll {
+        position: absolute;
+        bottom: $spacing-8;
+        left: 50%;
+        transform: translateX(-50%);
+        @include flex-column;
+        align-items: center;
+        gap: $spacing-2;
+        animation: pulse 2s infinite;
+
+        span {
+            font-size: $font-size-xs;
+            color: rgba($text-light, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scroll-indicator {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba($text-light, 0.3);
+            border-radius: $radius-full;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 8px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 4px;
+                height: 8px;
+                background: $secondary;
+                border-radius: $radius-full;
+                animation: scrollDown 1.5s infinite;
+            }
+        }
+    }
+}
+
+@keyframes scrollDown {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(16px);
+    }
+}

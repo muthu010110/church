@@ -1,0 +1,271 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.ministries-page {
+    .page-hero {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        @include flex-center;
+        background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
+
+        .hero-overlay {
+            @include overlay(rgba($primary-dark, 0.3));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: $spacing-4;
+
+            h1 {
+                font-family: $font-heading;
+                font-size: $font-size-5xl;
+                color: $text-light;
+                margin-bottom: $spacing-4;
+            }
+
+            p {
+                font-size: $font-size-xl;
+                color: rgba($text-light, 0.9);
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // Quick Navigation Section
+    .quick-nav-section {
+        background: $bg-white;
+        padding: $spacing-6 0;
+        position: sticky;
+        top: 80px;
+        z-index: 100;
+        box-shadow: $shadow-md;
+
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: $spacing-3;
+            justify-content: center;
+
+            @include md {
+                flex-wrap: nowrap;
+                gap: $spacing-4;
+            }
+        }
+
+        .quick-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: $spacing-2;
+            padding: $spacing-3 $spacing-4;
+            background: $bg-light;
+            border: 2px solid transparent;
+            border-radius: $radius-lg;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            min-width: 90px;
+
+            @include md {
+                flex: 1;
+                padding: $spacing-4 $spacing-5;
+                min-width: auto;
+            }
+
+            .nav-icon {
+                font-size: $font-size-xl;
+                color: $text-muted;
+                transition: all 0.3s ease;
+
+                @include md {
+                    font-size: $font-size-2xl;
+                }
+            }
+
+            .nav-label {
+                font-size: $font-size-xs;
+                font-weight: 600;
+                color: $text-muted;
+                text-align: center;
+                transition: all 0.3s ease;
+
+                @include md {
+                    font-size: $font-size-sm;
+                }
+            }
+
+            &:hover {
+                background: $accent;
+                border-color: $primary;
+                transform: translateY(-2px);
+
+                .nav-icon,
+                .nav-label {
+                    color: $primary;
+                }
+            }
+        }
+    }
+
+    // Ministry Section
+    .ministry-section {
+        @include section-padding;
+        background: $bg-white;
+        scroll-margin-top: 150px;
+
+        &.alt-bg {
+            background: $bg-light;
+        }
+
+        .ministry-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto $spacing-12;
+
+            .ministry-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 80px;
+                height: 80px;
+                background: $primary;
+                color: $text-light;
+                font-size: $font-size-3xl;
+                border-radius: $radius-full;
+                margin-bottom: $spacing-6;
+                box-shadow: $shadow-lg;
+            }
+
+            h2 {
+                font-family: $font-heading;
+                font-size: $font-size-4xl;
+                color: $primary;
+                margin-bottom: $spacing-3;
+            }
+
+            .ministry-subtitle {
+                display: inline-block;
+                padding: $spacing-2 $spacing-6;
+                background: $gradient-gold;
+                color: $primary-dark;
+                font-size: $font-size-lg;
+                font-weight: 600;
+                border-radius: $radius-full;
+                margin-bottom: $spacing-6;
+            }
+
+            .ministry-description {
+                font-size: $font-size-lg;
+                color: $text-muted;
+                line-height: 1.8;
+            }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: $spacing-6;
+
+            @include sm {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include lg {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .feature-card {
+            @include card;
+            padding: $spacing-8;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: $gradient-gold;
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: $shadow-xl;
+
+                &::before {
+                    transform: scaleX(1);
+                }
+
+                .feature-number {
+                    background: $secondary;
+                    color: $primary-dark;
+                    transform: scale(1.1);
+                }
+            }
+
+            .feature-number {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 60px;
+                height: 60px;
+                background: $primary;
+                color: $text-light;
+                font-size: $font-size-xl;
+                font-weight: 700;
+                border-radius: $radius-full;
+                margin-bottom: $spacing-4;
+                transition: all 0.3s ease;
+            }
+
+            h3 {
+                font-family: $font-heading;
+                font-size: $font-size-lg;
+                color: $text-dark;
+                margin-bottom: $spacing-3;
+            }
+
+            p {
+                font-size: $font-size-sm;
+                color: $text-muted;
+                line-height: 1.7;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // CTA Section
+    .cta-section {
+        @include section-padding;
+        background: $primary;
+        text-align: center;
+
+        h2 {
+            font-family: $font-heading;
+            font-size: $font-size-4xl;
+            color: $text-light;
+            margin-bottom: $spacing-4;
+        }
+
+        p {
+            font-size: $font-size-lg;
+            color: rgba($text-light, 0.8);
+            margin-bottom: $spacing-8;
+        }
+
+        .btn-primary {
+            @include btn-primary;
+            padding: $spacing-4 $spacing-10;
+            font-size: $font-size-lg;
+        }
+    }
+}
